@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · RapCap</title>
+  <meta name="description" content="Privacy Policy for RapCap, operated by Kindleform LLC.">
+  <style>
+    :root {
+      --bg: #0c222d;
+      --card: #1b3948;
+      --text: #ffffff;
+      --muted: #b8b9c0;
+      --blue: #007bff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+    }
+    main {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+    .brand {
+      margin: 0 0 0.35rem;
+      color: var(--blue);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0 0 1.25rem;
+      font-size: 1.75rem;
+      line-height: 1.2;
+    }
+    section {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      margin: 0 0 0.75rem;
+    }
+    h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+    }
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    p + p { margin-top: 0.75rem; }
+    a { color: #ffffff; }
+    footer {
+      margin-top: 1.25rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="brand">RapCap</p>
+    <h1>Privacy Policy</h1>
+
+    <section>
+      <h2>Who operates RapCap</h2>
+      <p>RapCap is operated by Kindleform LLC. Privacy questions and deletion requests go to <a href="mailto:c.king@kindleform.com">c.king@kindleform.com</a>.</p>
+    </section>
+
+    <section>
+      <h2>On this phone</h2>
+      <p>RapCap can be used without an account. This phone stores an installation id and a secret, whether daily notifications are on, whether you dismissed the notification prompt, whether you have seen the definition of a Cap, and the id of a notification you already opened. Favorites stay on this phone: the Cap id, its date, and the two bars. Favorites are not uploaded.</p>
+    </section>
+
+    <section>
+      <h2>What RapCap and its service providers store</h2>
+      <p>Supabase stores the published Cap so the app can read its id, the two bars, and the date. That read does not include your favorites.</p>
+      <p>Turning daily notifications on sends the installation id, the secret, the Expo push token, that you opted in, and the platform, such as iOS. Supabase stores a hash of the secret. The database does not keep the secret itself. The hash lets this phone update its own notification registration. The Expo push token is saved so Expo can deliver the daily notification to this phone.</p>
+      <p>The daily notification is sent through Expo. It contains the title “Today’s Cap,” the two bars, and the Cap id. RapCap does not add your name or a contact list. When a notification is sent, Supabase can keep a delivery record with the Cap id, this installation id, a status, and the Expo ticket id. Delivery records are kept so the same Cap is not sent twice.</p>
+      <p>RapCap does not ask you to create an account. If you are signed in, Supabase Auth stores the email and the sign-in credentials for that account, and Settings shows that email.</p>
+    </section>
+
+    <section>
+      <h2>Share taps</h2>
+      <p>Tapping Share on a Cap records one Share tap. The stored name is share_tapped. Another tap records another. Share as text sends only the two bars. The share card still shows RapCap. Choosing Share as text or Share card does not record a second tap. Share RapCap in Settings is not a Share tap. A Share tap does not include your email, account, installation id, or push token.</p>
+      <p>Sharing a Cap uses your phone’s share sheet. The text or image goes to the app you pick. RapCap does not receive the recipient. Saving the card asks for photo access and writes the image to your photo library. That photo is not uploaded.</p>
+    </section>
+
+    <section>
+      <h2>Turning notifications off</h2>
+      <p>Turning daily Caps off, or turning off RapCap’s notification permission, clears the push token and marks this installation as opted out. That stops new daily notifications. It does not delete the installation record, past delivery records, Share taps, or the favorites on this phone. The app has no control that deletes those server records.</p>
+    </section>
+
+    <section>
+      <h2>Delete Account</h2>
+      <p>When you are signed in, Settings shows Delete Account. It asks you to confirm. The title is “Delete account?” The message is “This permanently deletes your RapCap account and the sign-in data stored for it. This can’t be undone.” Cancel leaves the account in place.</p>
+      <p>Delete Account removes only the signed-in account. A successful deletion signs this phone out and returns to Today as a guest. Favorites stay on this phone. The installation, delivery records, and Share taps remain.</p>
+      <p>If the result is unclear, RapCap says “We couldn’t confirm whether your account was deleted. Check your connection and try again.” If the account was already gone, the phone signs out. If the account was deleted but this phone could not sign out, the button becomes “Finish signing out” and only signs out.</p>
+      <p>If RapCap is sure the deletion was refused, it says “Couldn’t delete your account. You’re still signed in. Try again.”</p>
+    </section>
+
+    <section>
+      <h2>How long we keep it</h2>
+      <p>We keep the installation row and its delivery records until we delete them. There is no automatic deletion date. Favorites stay on this phone until you remove them or delete the app.</p>
+      <p>Delete Account does not remove Share taps, and turning notifications off does not remove them either. The app has no control that deletes a Share tap.</p>
+    </section>
+
+    <section>
+      <h2>Asking us to delete a notification record</h2>
+      <p>Turn off daily Caps first, then email <a href="mailto:c.king@kindleform.com">c.king@kindleform.com</a> from Contact Support. That message includes this phone’s installation id. We delete that installation and its delivery records. If daily Caps stay on, the next time you open RapCap it can register again. We cannot delete favorites from your phone. Delete Account does not delete this notification record.</p>
+    </section>
+
+    <footer><a href="support.html">Contact Support</a></footer>
+  </main>
+</body>
+</html>
