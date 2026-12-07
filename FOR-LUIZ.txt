@@ -1,0 +1,19 @@
+Luiz — RapCap Privacy Policy and Support for 1.0.1 (12)
+
+Source: commit 9e056912ac14660831b784749874b02ddfa2529f
+App: RapCap, bundle com.repcap.repcap, App Store Connect 6737438423
+
+This is a copy handoff. Publish the two HTML files. Do not submit the app for review.
+
+Build 12 does not open a public Privacy or Support URL. Settings opens those screens inside the app. The only address the app opens for support is mailto:c.king@kindleform.com with the subject “RapCap support.”
+
+Publish these two files in the same folder, using these exact file names, so the footer links work:
+
+- privacy.html is the Privacy Policy URL
+- support.html is the Support URL
+
+Use a public https address that opens in a browser with no sign-in. Do not use an Expo, ngrok, or localhost address. Do not rewrite the words, add a tracking script, or add ads. The pages already use the app colors: navy #0C222D, card #1B3948, white text, blue #007BFF.
+
+Send Chris both full https links when they load. There is no public path in the app to replace them with.
+
+Do not publish a terms page from this handoff.
