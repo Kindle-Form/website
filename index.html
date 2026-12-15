@@ -6,7 +6,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'unsafe-inline' https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js https://www.googletagmanager.com; style-src 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src https://formspree.io/f/xblyopeg https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; form-action https://formspree.io; base-uri 'none'"
+      content="default-src 'none'; script-src 'self' 'unsafe-inline' https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src https://formspree.io/f/xblyopeg https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; form-action https://formspree.io; base-uri 'none'"
     />
     <!-- Google Tag Manager -->
     <script>
@@ -21,141 +21,8 @@
       defer
       src="https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js"
     ></script>
-    <style>
-      :root {
-        color-scheme: light;
-        --paper: #f5f7f1;
-        --ink: #14291f;
-        --muted: #4a5c52;
-        --line: #cfd8ce;
-        --forest: #102d22;
-        --accent: #d8f68a;
-        --wrap: 1280px;
-        font: 100%/1.6 "Inter", system-ui, sans-serif;
-        scroll-behavior: smooth;
-      }
-      *, *::before, *::after { box-sizing: border-box; }
-      body { margin: 0; background: var(--paper); color: var(--ink); }
-      h1, h2, h3, p, dl, dd { margin: 0; }
-      h1, h2, h3 { line-height: 1.06; letter-spacing: -.045em; font-weight: 650; }
-      h2 { font-size: clamp(2.3rem, 5vw, 5.2rem); }
-      h3 { font-size: clamp(1.2rem, 2.25vw, 1.65rem); }
-      p + p { margin-top: 1rem; }
-      a { color: inherit; text-underline-offset: .24em; }
-      button, input, textarea, select { font: inherit; }
-      button { cursor: pointer; }
-      :focus-visible { outline: 2px solid #578228; outline-offset: 5px; }
-      [hidden] { display: none !important; }
-      section[id] { scroll-margin-top: 1.5rem; }
-      .kf-wrap { width: min(calc(100% - 96px), var(--wrap)); margin-inline: auto; }
-      .kf-nav, .kf-navlinks, .kf-logo { display: flex; align-items: center; }
-      .kf-nav { justify-content: space-between; gap: 1rem; min-height: 84px; border-bottom: 1px solid var(--line); }
-      .kf-navlinks { gap: clamp(1rem, 3vw, 2.5rem); }
-      .kf-navlinks a, .kf-logo { text-decoration: none; }
-      .kf-logo { gap: .6rem; font-size: 1.35rem; font-weight: 720; letter-spacing: -.045em; }
-      .kf-navlinks a:hover, .kf-dropdown-toggle:hover { text-decoration: underline; text-underline-offset: .3em; }
-      .kf-dropdown { position: relative; }
-      .kf-dropdown-toggle { border: 0; background: none; padding: .35rem 0; color: inherit; }
-      .kf-dropdown-menu { position: absolute; z-index: 4; top: calc(100% + 12px); right: 0; min-width: max-content; padding: .4rem; border: 1px solid var(--line); background: white; box-shadow: 0 12px 32px #14291f20; border-radius: .6rem; }
-      .kf-dropdown-menu a { display: block; padding: .6rem .8rem; }
-      .kf-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .72rem 1.25rem; border: 1px solid transparent; border-radius: .4rem; background: var(--forest); color: #fff; text-decoration: none; font-weight: 650; transition: background .15s, color .15s; }
-      .kf-button:hover { background: var(--accent); color: var(--forest); border-color: var(--forest); }
-      .kf-button:disabled { cursor: wait; opacity: .65; }
-      .kf-small-button { min-height: 42px; background: transparent; color: var(--forest); border-color: var(--line); }
-      .kf-button span[aria-hidden], .kf-text-button span[aria-hidden], .kf-kicker span { display: none; }
-      .kf-hero { padding: clamp(3rem, 7vw, 7.5rem) 0 clamp(3rem, 6vw, 6rem); display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: clamp(2rem, 5vw, 5.5rem); }
-      .kf-kicker { font-size: .875rem; font-weight: 720; letter-spacing: .095em; text-transform: uppercase; color: #396149; margin-bottom: 1.1rem; }
-      .kf-hero h1 { font-size: clamp(3.7rem, 7.65vw, 8.1rem); letter-spacing: -.085em; line-height: .91; }
-      .kf-hero em { color: #457b52; font-style: normal; }
-      .kf-lead { color: var(--muted); font-size: clamp(1rem, 1.45vw, 1.22rem); line-height: 1.6; max-width: 52ch; margin: 1.65rem 0 1.5rem; }
-      .kf-fine { font-size: .9rem; color: var(--muted); margin-top: .8rem; }
-      .kf-note { border-radius: .85rem; padding: clamp(1.5rem, 3.5vw, 3.5rem); color: white; background: radial-gradient(ellipse at 100% 0%, #3c6847, transparent 72%), var(--forest); box-shadow: 0 24px 48px -32px #0e2f23a0; }
-      .kf-note .kf-kicker, .kf-band .kf-kicker, .kf-contact .kf-kicker { color: var(--accent); }
-      .kf-note h2 { margin-bottom: 2rem; font-size: clamp(1.95rem, 3.7vw, 4.1rem); }
-      .kf-note-row { display: grid; grid-template-columns: 42px 1fr; gap: .9rem; border-top: 1px solid #ffffff32; padding: .95rem 0; }
-      .kf-note-row:last-child { padding-bottom: 0; }
-      .kf-note-row p { color: #e0ece3; }
-      .kf-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: .45rem; background: #e6eedf; color: #244c33; }
-      .kf-icon svg { width: 20px; height: 20px; }
-      .kf-note .kf-icon { background: var(--accent); }
-      .kf-strip { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; background: var(--accent); border-radius: .45rem; padding: .85rem .4rem; font-weight: 650; }
-      .kf-strip span { padding: .25rem .55rem; }
-      .kf-strip span + span { border-left: 1px solid #162c254a; }
-      .kf-section, .kf-band, .kf-contact { padding-block: clamp(4rem, 8vw, 8rem); }
-      .kf-section-top { display: grid; grid-template-columns: 1.7fr 1fr; align-items: end; gap: 1rem 3rem; margin-bottom: 2.5rem; }
-      .kf-section-top p:not(.kf-kicker) { max-width: 45ch; color: var(--muted); }
-      .kf-examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--line); border-radius: .7rem; overflow: hidden; background: var(--line); }
-      .kf-example { background: #fcfdf9; padding: clamp(1.3rem, 3.1vw, 2.5rem); }
-      .kf-example .kf-icon { margin-bottom: 1.6rem; }
-      .kf-example h3 { max-width: 26ch; margin-bottom: .65rem; }
-      .kf-example p { color: var(--muted); }
-      .kf-band, .kf-contact { color: #f5f8f3; background: var(--forest); }
-      .kf-band-content { display: grid; grid-template-columns: .85fr 1.15fr; column-gap: clamp(2rem, 7vw, 7rem); row-gap: 2rem; }
-      .kf-band h2, .kf-contact h2 { margin-bottom: 1rem; }
-      .kf-band p, .kf-band dd, .kf-contact-copy p:not(.kf-kicker) { color: #d7e5da; max-width: 65ch; }
-      .kf-value-lines { display: grid; grid-template-columns: 6rem 1fr; align-content: start; }
-      .kf-value-lines > * { padding: .9rem 0; border-top: 1px solid #ffffff36; }
-      .kf-value-lines dt { color: var(--accent); font-weight: 700; }
-      .kf-value-example { grid-column: 2; padding: 1.35rem; border: 1px solid #ffffff36; border-radius: .5rem; background: #ffffff09; }
-      .kf-steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-      .kf-steps li { display: grid; grid-template-columns: 2.5rem .85fr 1.15fr; gap: 1rem 1.5rem; align-items: baseline; padding: 1.3rem 0; border-bottom: 1px solid var(--line); }
-      .kf-steps p, .kf-process-note { color: var(--muted); }
-      .kf-step-number { color: #49724d; font-weight: 700; font-variant-numeric: tabular-nums; }
-      .kf-process-note { margin-top: 1.1rem; }
-      .kf-project { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1.5rem 3rem; padding: clamp(1.6rem, 5vw, 5rem); border-radius: .8rem; background: var(--accent); }
-      .kf-project h2 { font-size: clamp(2.15rem, 4.6vw, 4.5rem); }
-      .kf-text-button { display: inline-block; margin-top: 1.1rem; font-weight: 700; }
-      .kf-founders .kf-section-top { grid-template-columns: 1fr; }
-      .kf-founders .kf-section-top p { margin-top: 1rem; max-width: 70ch; }
-      .kf-founders .kf-examples { grid-template-columns: 1fr 1fr; }
-      .kf-contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 6vw, 6rem); }
-      .kf-next { border-top: 1px solid #ffffff36; padding-top: 1.4rem; margin-top: 2rem; }
-      .kf-next h3 { margin-bottom: .65rem; }
-      .kf-form { border-radius: .8rem; background: #fcfdf9; color: var(--ink); padding: clamp(1.2rem, 3.5vw, 2.75rem); }
-      .kf-form-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1.25rem; }
-      .kf-form-header span, .kf-hint, .kf-privacy { font-size: .875rem; color: var(--muted); }
-      .kf-field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .95rem; margin-bottom: .95rem; }
-      .kf-field { display: grid; gap: .3rem; margin-bottom: .95rem; }
-      .kf-field-grid .kf-field { margin-bottom: 0; }
-      .kf-field label { font-weight: 650; }
-      .kf-field input, .kf-field textarea, .kf-field select { width: 100%; min-width: 0; border: 1px solid #aebdb0; border-radius: .35rem; background: #fff; color: var(--ink); padding: .65rem .75rem; }
-      .kf-field textarea { min-height: 110px; resize: vertical; }
-      .kf-field select { appearance: none; padding-right: 2rem; background: linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 16px center/6px 6px no-repeat, linear-gradient(135deg,var(--ink) 50%,transparent 50%) right 10px center/6px 6px no-repeat, white; }
-      .kf-privacy, .kf-result:not(:empty) { margin-top: .8rem; }
-      .kf-footer { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding-block: 2rem; }
-      .kf-footer p { text-align: right; color: var(--muted); font-size: .9rem; }
-      .kf-footer-linkedin { display: inline-flex; margin-top: .45rem; }
-      @media (max-width: 900px) {
-        .kf-wrap { width: min(calc(100% - 48px), var(--wrap)); }
-        .kf-hero { gap: 2rem; }
-        .kf-hero h1 { font-size: clamp(3.3rem, 8vw, 6rem); }
-        .kf-contact-grid { grid-template-columns: 1fr; }
-      }
-      @media (max-width: 720px) {
-        .kf-hero, .kf-section-top, .kf-band-content, .kf-project { grid-template-columns: 1fr; }
-        .kf-value-example { grid-column: auto; }
-        .kf-nav { flex-wrap: wrap; padding-block: .75rem; gap: .45rem; }
-        .kf-navlinks { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: .3rem .65rem; font-size: .875rem; }
-        .kf-small-button { padding: .35rem .6rem; min-height: 38px; }
-        .kf-hero h1 { font-size: clamp(3.1rem, 10.5vw, 5.4rem); }
-        .kf-examples { grid-template-columns: 1fr 1fr; }
-        .kf-steps li { grid-template-columns: 2rem 1fr; gap: .3rem .6rem; }
-        .kf-steps li p { grid-column: 2; }
-      }
-      @media (max-width: 475px) {
-        .kf-wrap { width: calc(100% - 32px); }
-        .kf-navlinks { justify-content: flex-start; column-gap: .85rem; }
-        .kf-strip { font-size: .875rem; }
-        .kf-examples, .kf-founders .kf-examples, .kf-field-grid { grid-template-columns: 1fr; }
-        .kf-footer { flex-direction: column; }
-        .kf-footer p { text-align: left; }
-        .kf-value-lines { grid-template-columns: 4.75rem 1fr; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        :root { scroll-behavior: auto; }
-        *, *::before, *::after { transition: none !important; }
-      }
-    </style>
+    <link rel="stylesheet" href="design.css" />
+    <script defer src="workflow.js"></script>
   </head>
   <body>
     <div id="kf-preview">
@@ -173,6 +40,7 @@
           <nav class="kf-navlinks" aria-label="Page navigation">
             <a href="#kf-help">What we do</a
             ><a href="#kf-process">Our process</a>
+            <a href="#kf-work">Our work</a>
             <div class="kf-dropdown" id="kf-products">
               <button
                 type="button"
@@ -209,35 +77,54 @@
         </header>
       </div>
       <main>
-        <div class="kf-wrap">
-          <section class="kf-hero" id="kf-top">
+        <section class="kf-hero" id="kf-top">
+          <div class="kf-wrap kf-hero-grid">
             <div>
-              <p class="kf-kicker">
-                <span>●</span>Practical solutions for small and midsize
-                businesses
-              </p>
               <h1>
                 Your business.<br />
                 Your process.<br />
                 <em>Made easier.</em>
               </h1>
               <p class="kf-lead">
-                We help businesses save time, reduce operating costs, and create
-                room to grow. We identify what’s slowing you down, evaluate what
-                it’s costing you, and implement practical solutions built around
-                how you work.
+                We help small and midsize businesses save time, reduce costs, and
+                create room to grow. From improving existing processes and
+                connecting the tools you already use to building custom software,
+                we work alongside your team to determine what’s worth solving
+                and how to solve it.
               </p>
-              <a class="kf-button" href="#kf-contact"
-                >Tell us what you’d like to improve
-                <span aria-hidden="true">↗</span></a
-              >
-              <p class="kf-fine">
-                You don’t need to know the solution. Start with a conversation.
-              </p>
+              <a class="kf-button" href="#kf-contact">Tell us what you’d like to improve</a>
+              <p class="kf-fine">You don’t need to have a technical solution in mind.</p>
             </div>
-            <aside class="kf-note">
+            <figure class="kf-flow" aria-label="KindleForm helps turn everyday work into better outcomes">
+              <div class="kf-flow-diagram" id="kf-workflow-diagram">
+                <canvas aria-hidden="true"></canvas>
+                <ul class="kf-flow-inputs" aria-label="Inputs">
+                  <li><i data-lucide="mail" aria-hidden="true"></i>Emails</li>
+                  <li><i data-lucide="table" aria-hidden="true"></i>Spreadsheets</li>
+                  <li><i data-lucide="file-text" aria-hidden="true"></i>Documents</li>
+                  <li><i data-lucide="app-window" aria-hidden="true"></i>Software</li>
+                  <li><i data-lucide="list-checks" aria-hidden="true"></i>Manual tasks</li>
+                </ul>
+                <span class="kf-flow-brand">
+                  <img src="KindleForm.svg" width="56" height="56" alt="KindleForm" />
+                </span>
+                <ul class="kf-flow-outcomes" aria-label="Outcomes">
+                  <li><i data-lucide="circle-check" aria-hidden="true"></i>Less rework</li>
+                  <li><i data-lucide="circle-check" aria-hidden="true"></i>Fewer errors</li>
+                  <li><i data-lucide="circle-check" aria-hidden="true"></i>Clearer status</li>
+                  <li><i data-lucide="circle-check" aria-hidden="true"></i>More capacity</li>
+                </ul>
+              </div>
+            </figure>
+          </div>
+        </section>
+        <div class="kf-wrap">
+          <section class="kf-note" aria-labelledby="kf-note-heading">
+            <div>
               <p class="kf-kicker">Built around you</p>
-              <h2>Start with the task.<br />Find a better way.</h2>
+              <h2 id="kf-note-heading">Start with the task.<br />Find a better way.</h2>
+            </div>
+            <div class="kf-note-items">
               <div class="kf-note-row">
                 <span class="kf-icon"
                   ><i data-lucide="messages-square" aria-hidden="true"></i
@@ -265,7 +152,7 @@
                   <p>A focused solution, tested with your team.</p>
                 </div>
               </div>
-            </aside>
+            </div>
           </section>
           <div class="kf-strip">
             <span>Keep what already works</span
@@ -280,99 +167,106 @@
               </div>
               <p>Which of these gets in the way of running your business?</p>
             </div>
-            <div class="kf-examples">
-              <article class="kf-example">
-                <span class="kf-icon"
-                  ><i data-lucide="copy" aria-hidden="true"></i
-                ></span>
-                <h3>Entering the same information again.</h3>
+            <div class="kf-disclosures">
+              <details class="kf-disclosure" name="kf-examples" open>
+                <summary>
+                  <span class="kf-icon"><i data-lucide="copy" aria-hidden="true"></i></span>
+                  <span>Entering the same information again.</span>
+                </summary>
                 <p>
                   Capture details once and get them where they’re needed, with
                   checks along the way.
                 </p>
-              </article>
-              <article class="kf-example">
-                <span class="kf-icon"
-                  ><i data-lucide="file-text" aria-hidden="true"></i
-                ></span>
-                <h3>Preparing documents from scratch.</h3>
+              </details>
+              <details class="kf-disclosure" name="kf-examples">
+                <summary>
+                  <span class="kf-icon"><i data-lucide="file-text" aria-hidden="true"></i></span>
+                  <span>Preparing documents from scratch.</span>
+                </summary>
                 <p>
                   Turn existing information into a draft, quote, or report your
                   team can review.
                 </p>
-              </article>
-              <article class="kf-example">
-                <span class="kf-icon"
-                  ><i data-lucide="message-circle" aria-hidden="true"></i
-                ></span>
-                <h3>Chasing missing details and updates.</h3>
+              </details>
+              <details class="kf-disclosure" name="kf-examples">
+                <summary>
+                  <span class="kf-icon"><i data-lucide="message-circle" aria-hidden="true"></i></span>
+                  <span>Chasing missing details and updates.</span>
+                </summary>
                 <p>
                   Simplify follow-ups and make it clear who’s responsible for
                   the next step.
                 </p>
-              </article>
-              <article class="kf-example">
-                <span class="kf-icon"
-                  ><i data-lucide="link" aria-hidden="true"></i
-                ></span>
-                <h3>Working across disconnected systems.</h3>
+              </details>
+              <details class="kf-disclosure" name="kf-examples">
+                <summary>
+                  <span class="kf-icon"><i data-lucide="link" aria-hidden="true"></i></span>
+                  <span>Working across disconnected systems.</span>
+                </summary>
                 <p>
                   Connect the tools you use so your team spends less time moving
                   information between them.
                 </p>
-              </article>
-              <article class="kf-example">
-                <span class="kf-icon"
-                  ><i data-lucide="chart-no-axes-column" aria-hidden="true"></i
-                ></span>
-                <h3>Struggling to see how the business is doing.</h3>
+              </details>
+              <details class="kf-disclosure" name="kf-examples">
+                <summary>
+                  <span class="kf-icon"><i data-lucide="chart-no-axes-column" aria-hidden="true"></i></span>
+                  <span>Struggling to see how the business is doing.</span>
+                </summary>
                 <p>
                   Bring key numbers together so you can spot delays, track
                   costs, and make decisions sooner.
                 </p>
-              </article>
-              <article class="kf-example">
-                <span class="kf-icon"
-                  ><i data-lucide="layers" aria-hidden="true"></i
-                ></span>
-                <h3>Taking on more work without adding overhead.</h3>
+              </details>
+              <details class="kf-disclosure" name="kf-examples">
+                <summary>
+                  <span class="kf-icon"><i data-lucide="layers" aria-hidden="true"></i></span>
+                  <span>Taking on more work without adding overhead.</span>
+                </summary>
                 <p>
                   Find out where work backs up and what would help your team
                   handle more business.
                 </p>
-              </article>
+              </details>
             </div>
           </section>
         </div>
-        <section class="kf-band">
+        <section class="kf-band" aria-labelledby="kf-value-heading">
           <div class="kf-wrap kf-band-content">
             <div>
-              <h2>Is it worth fixing?</h2>
+              <h2 id="kf-value-heading">Is it worth fixing?</h2>
               <p>
                 Before recommending a change, we look at what the current
                 process costs you and what you could gain by improving it.
               </p>
+              <dl class="kf-value-lines">
+                <dt>Time</dt>
+                <dd>
+                  How many hours go into the work, including follow-ups and
+                  corrections?
+                </dd>
+                <dt>Money</dt>
+                <dd>
+                  What do you spend on overtime, outside help, software, or
+                  rework?
+                </dd>
+                <dt>Capacity</dt>
+                <dd>What could your team take on if you got that time back?</dd>
+                <dt>Return</dt>
+                <dd>
+                  Would the benefit justify the cost of making and maintaining the
+                  change?
+                </dd>
+              </dl>
             </div>
-            <dl class="kf-value-lines">
-              <dt>Time</dt>
-              <dd>
-                How many hours go into the work, including follow-ups and
-                corrections?
-              </dd>
-              <dt>Money</dt>
-              <dd>
-                What do you spend on overtime, outside help, software, or
-                rework?
-              </dd>
-              <dt>Capacity</dt>
-              <dd>What could your team take on if you got that time back?</dd>
-              <dt>Return</dt>
-              <dd>
-                Would the benefit justify the cost of making and maintaining the
-                change?
-              </dd>
-            </dl>
             <div class="kf-value-example">
+              <figure class="kf-chart">
+                <figcaption>Illustrative example · Hours per year</figcaption>
+                <div class="kf-bar-label"><span>Current process</span><strong>750 h</strong></div>
+                <div class="kf-bar-track" aria-hidden="true"><span></span></div>
+                <div class="kf-bar-label"><span>After the improvement</span><strong>375 h</strong></div>
+                <div class="kf-bar-track kf-bar-half" aria-hidden="true"><span></span></div>
+              </figure>
               <p>
                 Suppose three people each spend five hours a week on the same
                 process. Over 50 working weeks, that’s 750 hours. Cutting the
@@ -447,12 +341,10 @@
               Agreeing on the problem doesn’t commit you to implementation.
             </p>
           </section>
-          <section class="kf-project" aria-labelledby="kf-project-heading">
+          <section class="kf-project" id="kf-work" aria-labelledby="kf-project-heading">
             <div>
               <p class="kf-kicker">A project in progress</p>
               <h2 id="kf-project-heading">Simplifying construction bidding</h2>
-            </div>
-            <div>
               <p>
                 We’re working with a general contractor to improve how the team
                 prepares trade scopes, invites subcontractors, collects
@@ -470,6 +362,9 @@
                 >Ask us about this project <span aria-hidden="true">↗</span></a
               >
             </div>
+            <img class="kf-project-photo" src="construction-bidding.webp"
+              alt="Illustrative photo of architectural plans and bid documents on a worktable"
+              width="1100" height="733" loading="lazy" decoding="async" />
           </section>
           <section
             class="kf-section kf-founders"
