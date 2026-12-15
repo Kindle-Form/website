@@ -23,6 +23,7 @@
     ></script>
     <link rel="stylesheet" href="design.css" />
     <script defer src="workflow.js"></script>
+    <script defer src="section-motion.js"></script>
   </head>
   <body>
     <div id="kf-preview">
@@ -556,7 +557,12 @@
                 role="status"
                 aria-live="polite"
                 aria-atomic="true"
-              ></p>
+              >
+                <svg class="kf-result-check" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" hidden>
+                  <path d="m4 10 4 4 8-8" pathLength="1" />
+                </svg>
+                <span class="kf-result-message"></span>
+              </p>
             </form>
           </div>
         </section>
@@ -658,24 +664,27 @@
 
         const submitButton = form.querySelector('button[type="submit"]');
         const formResult = root.querySelector("#kf-form-result");
+        const formMessage = formResult.querySelector(".kf-result-message");
+        const formCheck = formResult.querySelector(".kf-result-check");
 
         form.addEventListener("submit", async (event) => {
           event.preventDefault();
           if (submitButton.disabled) return;
 
+          formCheck.setAttribute("hidden", "");
           const fields = new FormData(form);
           const body = new FormData();
           for (const [key, value] of fields) {
             if (value.trim()) body.set(key, value.trim());
           }
           if (!body.has("name") || !body.has("email") || !body.has("problem")) {
-            formResult.textContent =
+            formMessage.textContent =
               "We couldn’t send your inquiry. Please try again.";
             return;
           }
 
           submitButton.disabled = true;
-          formResult.textContent = "Sending your inquiry…";
+          formMessage.textContent = "Sending your inquiry…";
           try {
             const response = await fetch(form.action, {
               method: "POST",
@@ -699,10 +708,11 @@
               form.reset();
               problemEdited = false;
             }
-            formResult.textContent =
+            formCheck.removeAttribute("hidden");
+            formMessage.textContent =
               "Thanks for reaching out. We’ve received your inquiry and will follow up by email.";
           } catch {
-            formResult.textContent =
+            formMessage.textContent =
               "We couldn’t send your inquiry. Please try again.";
           } finally {
             submitButton.disabled = false;
