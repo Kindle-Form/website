@@ -6,8 +6,16 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'unsafe-inline' https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js; style-src 'unsafe-inline'; img-src 'self'; connect-src https://formspree.io/f/xblyopeg; form-action https://formspree.io; base-uri 'none'"
+      content="default-src 'none'; script-src 'unsafe-inline' https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js https://www.googletagmanager.com; style-src 'unsafe-inline'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src https://formspree.io/f/xblyopeg https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; form-action https://formspree.io; base-uri 'none'"
     />
+    <!-- Google Tag Manager -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TK2MPXGQ"></script>
     <title>KindleForm</title>
     <script
       defer
