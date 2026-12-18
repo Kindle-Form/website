@@ -27,4 +27,62 @@
       example.classList.toggle('kf-opening', example.open);
     });
   }
+
+  const helpSection = document.querySelector('#kf-help');
+  const helpItems = helpSection
+    ? [...helpSection.querySelectorAll('.kf-disclosure')]
+    : [];
+  const autoInterval = 5_000;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (helpItems.length > 1 && !reducedMotion.matches) {
+    let activeIndex = Math.max(0, helpItems.findIndex((item) => item.open));
+    let pauseUntil = 0;
+    let timer;
+
+    function advanceHelpDisclosure() {
+      if (Date.now() < pauseUntil) return;
+      activeIndex = (activeIndex + 1) % helpItems.length;
+      helpItems[activeIndex].open = true;
+    }
+
+    function startHelpRotation() {
+      if (timer) return;
+      timer = setInterval(advanceHelpDisclosure, autoInterval);
+    }
+
+    function stopHelpRotation() {
+      clearInterval(timer);
+      timer = undefined;
+    }
+
+    helpSection.addEventListener('click', (event) => {
+      if (!event.target.closest('.kf-disclosure summary')) return;
+      pauseUntil = Date.now() + autoInterval * 3;
+      queueMicrotask(() => {
+        const openIndex = helpItems.findIndex((item) => item.open);
+        if (openIndex >= 0) activeIndex = openIndex;
+      });
+    });
+
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) stopHelpRotation();
+      else if (helpSection.getBoundingClientRect().bottom > 0
+        && helpSection.getBoundingClientRect().top < window.innerHeight) {
+        startHelpRotation();
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      const helpObserver = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) startHelpRotation();
+          else stopHelpRotation();
+        }
+      }, { threshold: 0.25 });
+      helpObserver.observe(helpSection);
+    } else {
+      startHelpRotation();
+    }
+  }
 })();

@@ -39,7 +39,12 @@ section[id] { scroll-margin-top: 1.5rem; }
 .kf-button:disabled { cursor: wait; opacity: .65; }
 .kf-small-button { min-height: 42px; background: transparent; color: var(--forest); border-color: var(--line); }
 .kf-button span[aria-hidden], .kf-text-button span[aria-hidden], .kf-kicker span { display: none; }
-.kf-hero { padding-block: clamp(3.25rem, 7vw, 6rem); background: #f8f7f2; }
+.kf-hero {
+  padding-block: clamp(3.25rem, 7vw, 6rem);
+  background-color: #f8f7f2;
+  background-image: radial-gradient(circle, #76947b36 1px, transparent 1.3px);
+  background-size: 18px 18px;
+}
 .kf-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); gap: clamp(1.75rem, 4vw, 4rem); align-items: center; }
 .kf-hero .kf-button { min-height: 56px; }
 .kf-hero h1 { font-size: clamp(3.15rem, 5.65vw, 5.45rem); letter-spacing: -.07em; line-height: 1; }
@@ -54,7 +59,6 @@ section[id] { scroll-margin-top: 1.5rem; }
   align-items: center;
   padding-block: clamp(.75rem, 2vw, 1.8rem);
   isolation: isolate;
-  background: radial-gradient(circle, #76947b36 1px, transparent 1.3px) center / 18px 18px;
   border-radius: 1rem;
 }
 .kf-flow-diagram canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
